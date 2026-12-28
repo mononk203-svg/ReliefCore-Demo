@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReliefCore — Smart Disaster Relief Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="loginScreen" class="rc-login-bg min-h-screen flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Left Branding Panel -->
+      <div class="lg:col-span-6 rc-card p-7 sm:p-9 flex flex-col justify-between">
+        <div class="space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="assets/logo.svg" alt="ReliefCore Logo" class="w-12 h-12 rounded-xl shadow-lg">
+              <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">ReliefCore</h1>
+                <p class="text-xs font-semibold uppercase tracking-widest" style="color:var(--rc-teal);">Disaster Relief Command Center</p>
+              </div>
+            </div>
+            <button data-action="toggle-theme" class="rc-btn rc-btn-ghost text-xs py-1.5 px-3">
+              <span data-theme-label>Light Mode</span>
+            </button>
+          </div>
+
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+              Faster, Fairer Emergency Resource Allocation
+            </h2>
+            <p class="text-sm rc-muted mt-3 leading-relaxed">
+              Track Bangladesh floods and cyclones, monitor shelter urgency scores, dispatch earliest-expiry supplies (FEFO), and block duplicate aid claims inside a 7-day window.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="rc-panel rounded-xl p-3.5">
+              <p class="text-xl font-extrabold" style="color:var(--rc-teal);">17</p>
+              <p class="text-xs rc-muted">Simulated Relational Tables</p>
+            </div>
+            <div class="rc-panel rounded-xl p-3.5">
+              <p class="text-xl font-extrabold text-amber-400">16</p>
+              <p class="text-xs rc-muted">FEFO Inventory Batches</p>
+            </div>
+            <div class="rc-panel rounded-xl p-3.5">
+              <p class="text-xl font-extrabold text-sky-400">৳750k</p>
+              <p class="text-xs rc-muted">Verified Relief Donations</p>
+            </div>
+            <div class="rc-panel rounded-xl p-3.5">
+              <p class="text-xl font-extrabold text-rose-400">4</p>
+              <p class="text-xs rc-muted">Live DBMS Trigger Guards</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t rc-divider text-xs rc-muted space-y-1">
+          <p class="font-semibold text-current">Eastern University • DBMS Course Project (Fall 2026)</p>
+          <p>Md. Mezbaul Islam Manan (251400085) • Abdul Hasib (242400073)</p>
+          <p class="text-[11px] opacity-80">Honest Status: Clean frontend-only build using HTML5, Tailwind CSS, Chart.js &amp; browser localStorage. No PHP or MySQL backend included.</p>
+        </div>
+      </div>
+
+      <!-- Right Sign-In Form -->
+      <div class="lg:col-span-6 rc-card p-7 sm:p-9 flex flex-col justify-center">
+        <div class="mb-6">
+          <span class="rc-badge badge-safe mb-2">Role-Based Portal Preview</span>
+          <h3 class="text-xl font-bold">Sign in to ReliefCore</h3>
+          <p class="text-xs rc-muted mt-1">Use quick-fill demo credentials below to test Admin, Coordinator, or Donor access.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-semibold mb-1.5">Email Address</label>
+            <input id="loginEmail" type="email" required class="rc-input" placeholder="admin@reliefcore.org" autocomplete="username">
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold mb-1.5">Password</label>
+            <input id="loginPassword" type="password" required class="rc-input" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <button type="submit" class="rc-btn rc-btn-primary w-full py-2.5 text-sm">
+            Enter Command Center
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t rc-divider">
+          <p class="text-xs font-semibold uppercase tracking-wider rc-muted mb-3">Quick-Fill Demo Portals (One-Click)</p>
+          <div class="space-y-2">
+            <button data-action="quick-login" data-email="admin@reliefcore.org" data-pass="admin123"
+              class="w-full flex items-center justify-between p-3 rounded-xl rc-panel hover:border-teal-500/50 transition text-left">
+              <div>
+                <p class="text-sm font-bold">Admin — System Supervisor</p>
+                <p class="text-[11px] font-mono rc-muted">admin@reliefcore.org / admin123</p>
+              </div>
+              <span class="rc-badge badge-safe">Full + 17 Tables</span>
+            </button>
+
+            <button data-action="quick-login" data-email="coordinator@reliefcore.org" data-pass="coord123"
+              class="w-full flex items-center justify-between p-3 rounded-xl rc-panel hover:border-amber-500/50 transition text-left">
+              <div>
+                <p class="text-sm font-bold">Relief Coordinator — Field Manager</p>
+                <p class="text-[11px] font-mono rc-muted">coordinator@reliefcore.org / coord123</p>
+              </div>
+              <span class="rc-badge badge-warning">Ops + FEFO</span>
+            </button>
+
+            <button data-action="quick-login" data-email="donor@reliefcore.org" data-pass="donor123"
+              class="w-full flex items-center justify-between p-3 rounded-xl rc-panel hover:border-sky-500/50 transition text-left">
+              <div>
+                <p class="text-sm font-bold">Donor — Supporter / Funder</p>
+                <p class="text-[11px] font-mono rc-muted">donor@reliefcore.org / donor123</p>
+              </div>
+              <span class="rc-badge badge-info">Donate + Receipt</span>
+            </button>
+          </div>
+          <p class="text-[11px] rc-muted mt-3">Note: Browser demo authentication only. Production password hashing requires a live server backend.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="appShell" class="hidden min-h-screen flex">
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 z-40 bg-black/60 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="rc-sidebar w-64 shrink-0 rc-panel border-r border-y-0 border-l-0 flex flex-col justify-between min-h-screen">
+      <div>
+        <div class="p-4 flex items-center gap-3 border-b rc-divider">
+          <img src="assets/logo.svg" alt="ReliefCore" class="w-9 h-9 rounded-lg">
+          <div>
+            <div class="font-extrabold text-base leading-none">ReliefCore</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider mt-1" style="color:var(--rc-teal);">Frontend Edition</div>
+          </div>
+        </div>
+        <nav id="sidebarNav" class="p-3 space-y-1"></nav>
+      </div>
+
+      <div class="p-3 border-t rc-divider space-y-2.5">
+        <div class="p-3 rounded-xl rc-card">
+          <p id="sidebarUserName" class="text-xs font-bold truncate">—</p>
+          <p id="sidebarUserRole" class="text-[11px] rc-muted mt-0.5">—</p>
+        </div>
+        <button data-action="logout" class="rc-btn rc-btn-ghost w-full text-xs py-2">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 rc-panel border-x-0 border-t-0 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button data-action="toggle-sidebar" class="lg:hidden rc-btn rc-btn-ghost py-1.5 px-2.5 text-xs">Menu</button>
+          <h1 id="topbarTitle" class="text-base sm:text-lg font-bold truncate">Command Center</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="topbarRoleBadge" class="rc-badge badge-safe hidden sm:inline-flex">Role</span>
+          <button data-action="toggle-theme" class="rc-btn rc-btn-ghost text-xs py-1.5 px-3">
+            <span data-theme-label>Light Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="p-4 sm:p-6 flex-1 max-w-[1440px] w-full mx-auto"></main>
+
+      <footer class="px-6 py-4 text-center text-[11px] rc-muted border-t rc-divider">
+        ReliefCore — Clean Frontend-Only Build (HTML5 • Tailwind CSS • Chart.js • localStorage) • Eastern University DBMS Project
+      </footer>
+    </div>
+  </div>
+
+  <!-- Overlays & Print -->
+  <div id="modalOverlay" class="hidden rc-modal-backdrop"></div>
+  <div id="toastStack" class="rc-toast-stack"></div>
+  <div id="printArea" class="hidden"></div>
+
+  <!-- Ordered Classic Scripts (works over both file:// and GitHub Pages with ZERO CORS issues) -->
+  <script src="js/data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
