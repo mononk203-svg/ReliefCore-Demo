@@ -9,7 +9,8 @@ window.ReliefCoreDB = (function () {
   const THEME_KEY = 'reliefcore_theme_v2';
   const DUPLICATE_WINDOW_DAYS = 7;
 
-  let state = loadState();
+  let state = null;
+state = loadState();
 
   function loadState() {
     try {
